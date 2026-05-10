@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulario HTML5</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#f2f2f2;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+form{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    width:350px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+    color:#ff5a2c;
+}
+
+input, textarea, select{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#ff5a2c;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#e04b20;
+}
+
+#resultado{
+    margin-top:15px;
+    background:#f4f4f4;
+    padding:10px;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<form id="formulario">
+    <h2>Formulario HTML5</h2>
+
+    <input type="text" id="nombre" placeholder="Nombre completo" required>
+
+    <input type="number" id="edad" placeholder="Edad" required>
+
+    <input type="email" id="correo" placeholder="Correo" required>
+
+    <input type="text" id="grupo" placeholder="Grupo" required>
+
+    <input type="tel" id="telefono" placeholder="Teléfono" required>
+
+    <input type="date" id="fecha">
+
+    <select id="materia">
+        <option>Materia favorita</option>
+        <option>Programación</option>
+        <option>Matemáticas</option>
+        <option>Historia</option>
+    </select>
+
+    <textarea id="comentario" placeholder="Comentario"></textarea>
+
+    <button type="submit">Enviar</button>
+
+    <div id="resultado"></div>
+</form>
+
+<script>
+document.getElementById("formulario").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let nombre = document.getElementById("nombre").value;
+    let edad = document.getElementById("edad").value;
+    let correo = document.getElementById("correo").value;
+
+    document.getElementById("resultado").innerHTML = `
+        <h3>Datos enviados correctamente</h3>
+        <p><b>Nombre:</b> ${nombre}</p>
+        <p><b>Edad:</b> ${edad}</p>
+        <p><b>Correo:</b> ${correo}</p>
+    `;
+});
+</script>
+
+</body>
+</html>
